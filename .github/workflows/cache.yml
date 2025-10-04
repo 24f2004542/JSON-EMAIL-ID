@@ -1,0 +1,25 @@
+name: Cache Demo
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      # Cache example for npm (replace path/key/restore-keys as needed for your package manager)
+      - name: prime-cache-4648841
+        id: cache-step
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: cache-4648841
+          restore-keys: |
+            cache-
+
+      - name: Echo cache result
+        run: echo "Cache result: ${{ steps.cache-step.outputs.cache-hit }}"
